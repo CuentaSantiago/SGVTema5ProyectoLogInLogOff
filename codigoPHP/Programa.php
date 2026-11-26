@@ -38,7 +38,7 @@ if (isset($_REQUEST['Cancelar'])) {
             </div>
             <div>
                 <h2>Editar Perfil</h2>
-                <h3><a href="TablaDepartamentos.php">Enlace</a></h3>
+                <h3><a href="editarPerfil.php">Enlace</a></h3>
             </div>
             <form action="<?php echo $_SERVER['PHP_SELF'] ?>" method="post">
                 <div class="botones"><input type="submit" name="Cancelar" value="Cancelar"/></div>

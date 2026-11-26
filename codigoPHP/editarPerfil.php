@@ -20,19 +20,22 @@ $aErrores = [
     'ImagenUsuario' => ''
 ]; // Array donde recogemos los mensajes de error
 $aRespuestas = [
-    'Usuario' => '',
-    'Password' => '',
-    'DescUsuario' => '',
-    'FechaHoraUltimaConexion' => '',
-    'NumConexiones' => '',
-    'Perfil' => '',
-    'ImagenUsuario' => ''
+    'Usuario' => $_SESSION['usuarioDAW2SGVAppLoginLogoff']['Usuario']?? '',
+    'Password' => $_SESSION['usuarioDAW2SGVAppLoginLogoff']['Password']?? '',
+    'DescUsuario' => $_SESSION['usuarioDAW2SGVAppLoginLogoff']['DescUsuario']?? '',
+    'FechaHoraUltimaConexion' =>$_SESSION['usuarioDAW2SGVAppLoginLogoff']['FechaHoraUltimaConexion']?? '',
+    'NumConexiones' => $_SESSION['usuarioDAW2SGVAppLoginLogoff']['NumConexiones']?? '',
+    'Perfil' => $_SESSION['usuarioDAW2SGVAppLoginLogoff']['Perfil']?? '',
+    'ImagenUsuario' => null
 ]; // Array donde recogeremos las respuestas correctas (si $entradaOK)
 if(isset($_POST["update"])){
+    $update=true;
     // Validamos los datos para cada campo del formulario.
+    $aRespuestas['Usuario'] = $_POST['TUsuario'] ?? '';
     $aRespuestas['Password'] = $_POST['TPassword'] ?? '';
     $aRespuestas['DescUsuario'] = $_POST['TDescUsuario'] ?? '';
     $aRespuestas['ImagenUsuario'] = $_POST['TImagenUsuario'] ?? '';
+    $aErrores['Usuario'] = validacionFormularios::comprobarAlfabetico($aRespuestas['Usuario'],100,0,1);// comprobamos si hay algun error.
     $aErrores['Password'] = validacionFormularios::comprobarAlfabetico($aRespuestas['Password'],100,0,1);// comprobamos si hay algun error.
     $aErrores['DescUsuario'] = validacionFormularios::comprobarAlfabetico($aRespuestas['DescUsuario'],100,0,1);// comprobamos si hay algun error.
     foreach ($aErrores as $campo => $valor) {
@@ -53,7 +56,7 @@ try{
             ':ImagenUsuario'=>$aRespuestas['ImagenUsuario'],
         ])){
             $ActualizacionConsulta->execute([
-                ':usuario' =>$aRespuestas['Usuario']]);
+            ':usuario' =>$aRespuestas['Usuario']]);
         }
     }
 }catch(PDOException $e){//para atrapar excepciones
@@ -100,7 +103,7 @@ finally {
                     // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                     if(!empty($aErrores['DescUsuario'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['DescUsuario']}</span>";}
                     ?>
-                    Fecha y Hora de la Ultima Conexion: <input type="date" name="TUltimaConexion" value="<?php echo htmlspecialchars($aRespuestas['UltimaConexion']); ?>" readonly />
+                    Fecha y Hora de la Ultima Conexion: <input readonly type="date" name="TUltimaConexion" value="<?php echo (htmlspecialchars($aRespuestas['FechaHoraUltimaConexion'])); ?>"/><br>
                     <?php
                     // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                     if(!empty($aErrores['UltimaConexion'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['UltimaConexion']}</span>";}
@@ -116,13 +119,10 @@ finally {
                     // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
                     if(!empty($aErrores['Perfil'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['Perfil']}</span>";}
                     ?>
-                    Imagen Usuario: <input type="image" name="TImagenUsuario" value="<?php echo htmlspecialchars($aRespuestas['ImagenUsuario']); ?>"/>
-                    <?php
-                    // Mostrar mensajes de error (si los hay y el formulario no se muestra por primera vez)
-                    if(!empty($aErrores['ImagenUsuario'])) {echo "<span style='color:red; display:block; font-size:13px;'>{$aErrores['ImagenUsuario']}</span>";}
-                    ?>
+                    Imagen Usuario: <input type="image" name="TImagenUsuario" value=""/>
                     <div class="botones"><input type="submit" name="update" value="Actualizar"/><input type="submit" name="Delete" value="Borrar Cuenta"/><input type="submit" name="Cancelar" value="Cancelar"/></div>
                 </form>
+                <?php echo ($aRespuestas['FechaHoraUltimaConexion']); ?>
             </div>
         </main>
         <footer>

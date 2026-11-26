@@ -1,7 +1,7 @@
 <?php
 session_start();
-if (isset($_REQUEST['volver'])) {
-    header("Location: ./indexProyectoLoginLogoff.php");
+if (isset($_POST['Cancelar'])) {
+    header("Location: Programa.php");
 }
 ?>
 <html>
@@ -14,14 +14,13 @@ if (isset($_REQUEST['volver'])) {
         <link rel="stylesheet" type="text/css" href="webroot/css/estilos.css">
     </head>
     <body>
-        <h1><a href='../indexProyectoTema4.php'>volver</a></h1>
         <?php
             ini_set('display_errors', 1);
             ini_set('display_startup_errors', 1);
             error_reporting(E_ALL); //para ver errores
         ?>
         <?php
-            require_once './config/ConexionDB_Departamentos.php'; //archivo para conexion a la base de datos
+            require_once '../config/ConexionDB_Departamentos.php'; //archivo para conexion a la base de datos
             try{
                 $miDB = new PDO($host,$USER,$PASSWORD); //conexion a la base de datos
                 echo "<table>";
